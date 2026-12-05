@@ -1,0 +1,29 @@
+review_id,date,rating,review_text,source
+DEMO-001,2026-10-01,2,I was charged again after I thought I canceled my subscription. The billing page is confusing and I could not find a clear receipt.,demonstration_sample
+DEMO-002,2026-10-03,5,The voice responses are fast and helpful. I use it daily for quick summaries and it saves me time.,demonstration_sample
+DEMO-003,2026-10-05,1,Payment failed but money was still deducted from my card. Support took too long to explain what happened.,demonstration_sample
+DEMO-004,2026-10-07,4,"Great app overall. The interface is clean, but I wish the search history was easier to filter.",demonstration_sample
+DEMO-005,2026-10-09,3,Sometimes the app misunderstands my voice in a noisy room. Accuracy needs improvement.,demonstration_sample
+DEMO-006,2026-10-11,2,Why was I billed twice this month? The subscription settings are hard to understand.,demonstration_sample
+DEMO-007,2026-10-13,5,Excellent for brainstorming ideas. The answers feel natural and the app is easy to use.,demonstration_sample
+DEMO-008,2026-10-15,1,I canceled my plan but still see a pending charge. This payment confusion is frustrating.,demonstration_sample
+DEMO-009,2026-10-17,4,Love the new updates. Performance is smooth and the design looks professional.,demonstration_sample
+DEMO-010,2026-10-19,2,The app keeps asking me to upgrade and the pricing is unclear. I don't know which plan includes voice features.,demonstration_sample
+DEMO-011,2026-10-21,5,Very useful for learning. I like how it explains topics in simple language.,demonstration_sample
+DEMO-012,2026-10-23,3,"It works well most of the time, but occasionally crashes when I upload a long prompt.",demonstration_sample
+DEMO-013,2026-10-25,1,Refund process is unclear. I was charged after trial and customer support gave me generic answers.,demonstration_sample
+DEMO-014,2026-10-27,4,The transcription feature is handy. Please add more language options.,demonstration_sample
+DEMO-015,2026-10-29,2,My invoice shows a different amount than the plan price. Subscription billing feels confusing.,demonstration_sample
+DEMO-016,2026-10-31,5,Amazing product. It helps me draft messages quickly and the voice mode is convenient.,demonstration_sample
+DEMO-017,2026-11-02,3,"The app is okay, but notifications are too frequent and distracting.",demonstration_sample
+DEMO-018,2026-11-04,4,Good experience overall. I had one issue with login but it was resolved after updating.,demonstration_sample
+DEMO-019,2026-11-06,1,I got charged even though I cancelled before renewal. The fee explanation is not clear anywhere.,demonstration_sample
+DEMO-020,2026-11-08,5,"Best AI assistant I've used. Fast, accurate, and the UI is simple.",demonstration_sample
+DEMO-021,2026-11-10,2,Pricing page is misleading. I expected one price but was billed another amount.,demonstration_sample
+DEMO-022,2026-11-12,4,Helpful for work emails and meeting notes. Would like better export options.,demonstration_sample
+DEMO-023,2026-11-14,3,Voice recognition is decent but struggles with names and accents.,demonstration_sample
+DEMO-024,2026-11-16,2,I don't understand the difference between plans and why my card was charged. Please make billing transparent.,demonstration_sample
+DEMO-025,2026-11-18,5,Really impressed with the response quality. It feels like a smart assistant in my pocket.,demonstration_sample
+DEMO-026,2026-11-20,4,The app is reliable and easy to navigate. A dark mode toggle would be nice.,demonstration_sample
+DEMO-027,2026-11-22,3,Sometimes responses are too long. I want a short answer mode.,demonstration_sample
+DEMO-028,2026-11-24,1,I was double charged and the app shows no clear billing history. Very disappointing.,demonstration_sample
