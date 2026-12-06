@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoiceCare — Colorful Glassmorphism UI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'text-primary': '#0F172A',
+            'text-secondary': '#334155',
+            'accent-primary': '#2563EB',
+            'accent-primary-hover': '#1D4ED8',
+            'accent-violet': '#7C3AED',
+            'accent-pink': '#DB2777',
+            'accent-cyan': '#0891B2',
+            'success': '#059669',
+            'success-text': '#065F46',
+            'success-soft': '#D1FAE5',
+            'warning': '#D97706',
+            'warning-text': '#92400E',
+            'warning-soft': '#FEF3C7',
+            'danger': '#E11D48',
+            'danger-text': '#9F1239',
+            'danger-soft': '#FFE4E6',
+            'cobalt-soft': '#DBEAFE',
+            'violet-soft': '#EDE9FE',
+          },
+          fontFamily: {
+            'sans': ['"Inter"', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .mesh-canvas {
+      background-color: #EEF2FF;
+      background-image:
+        radial-gradient(at 8% 12%, rgba(96, 165, 250, 0.38) 0px, transparent 48%),
+        radial-gradient(at 88% 10%, rgba(192, 132, 252, 0.36) 0px, transparent 45%),
+        radial-gradient(at 78% 82%, rgba(244, 114, 182, 0.28) 0px, transparent 50%),
+        radial-gradient(at 18% 85%, rgba(52, 211, 153, 0.30) 0px, transparent 48%);
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 32px rgba(37, 99, 235, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .glass-subtle {
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+    .glass-hover {
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(124, 58, 237, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+  </style>
+</head>
+<body class="mesh-canvas text-text-primary font-sans antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Frosted Glass Sidebar -->
+    <aside class="lg:w-64 lg:min-h-[1024px] glass-panel border-b lg:border-b-0 lg:border-r flex flex-col justify-between p-6 shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-6">
+        <!-- Colorful Brand Mark -->
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-accent-primary via-accent-violet to-accent-pink text-white shadow-md">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">graphic_eq</span>
+          </span>
+          <div>
+            <span class="text-base font-bold text-text-primary block leading-tight">VoiceCare</span>
+            <span class="text-xs font-medium text-accent-violet">Feedback Intelligence</span>
+          </div>
+        </div>
+
+        <!-- Workspace & Dataset Status -->
+        <div class="p-4 rounded-2xl glass-subtle flex flex-col gap-3">
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-text-secondary block">Workspace</span>
+            <span class="text-sm font-bold text-text-primary mt-0.5 block">Acme Health Ops</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/70">
+            <span class="text-xs font-medium text-text-secondary">Dataset</span>
+            <span id="sidebar-dataset-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-soft text-success-text text-xs font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              Analyzed
+            </span>
+          </div>
+        </div>
+
+        <!-- Trust & Safety Notes -->
+        <div class="flex flex-col gap-2.5 text-xs font-medium text-text-secondary">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-accent-primary" aria-hidden="true">verified_user</span>
+            <span>Evidence-based insights</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-accent-violet" aria-hidden="true">gavel</span>
+            <span>Human approval required</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[16px] text-accent-pink" aria-hidden="true">mail_lock</span>
+            <span>No automatic email sending</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile -->
+      <div class="pt-4 mt-6 border-t border-white/70 flex items-center gap-3">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-accent-primary to-accent-violet text-white text-xs font-bold">ML</span>
+        <div>
+          <p class="text-sm font-semibold text-text-primary leading-tight">Maya Lin</p>
+          <p class="text-xs text-text-secondary">Product Operations</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Glass 3-Tab Navigation -->
+      <header class="glass-panel sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+          <nav role="tablist" aria-label="VoiceCare sections" class="inline-flex items-center gap-1.5 p-1 rounded-xl glass-subtle overflow-x-auto">
+            <button role="tab" id="tab-dashboard" aria-selected="true" aria-controls="panel-dashboard" tabindex="0" type="button" class="px-4 py-2 rounded-lg bg-gradient-to-r from-accent-primary to-accent-violet text-white text-sm font-semibold whitespace-nowrap transition-all focus-visible:outline-none">
+              Dashboard
+            </button>
+            <button role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1" type="button" class="px-4 py-2 rounded-lg bg-transparent text-text-secondary hover:text-text-primary text-sm font-semibold whitespace-nowrap transition-all focus-visible:outline-none">
+              Reviews
+            </button>
+            <button role="tab" id="tab-reports" aria-selected="false" aria-controls="panel-reports" tabindex="-1" type="button" class="px-4 py-2 rounded-lg bg-transparent text-text-secondary hover:text-text-primary text-sm font-semibold whitespace-nowrap transition-all focus-visible:outline-none">
+              Reports &amp; Approval
+            </button>
+          </nav>
+
+          <span id="demo-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-soft text-accent-violet text-xs font-semibold border border-white">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent-violet" aria-hidden="true"></span>
+            Demo Data
+          </span>
+        </div>
+      </header>
+
+      <!-- Page Body -->
+      <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 pb-24">
+
+        <!-- SECTION 1: DASHBOARD -->
+        <section role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard" tabindex="0" class="flex flex-col gap-6">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h1 class="text-3xl font-extrabold text-text-primary tracking-tight">VoiceCare Dashboard</h1>
+              <p class="text-sm text-text-secondary mt-1">Customer feedback insights at a glance</p>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full glass-subtle text-text-secondary">Evidence-based insights · Last 30 days</span>
+          </div>
+
+          <!-- 4 Colorful Glass KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <article class="glass-panel glass-hover rounded-2xl p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-text-secondary">Total Reviews</span>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-cobalt-soft text-accent-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">reviews</span>
+                </span>
+              </div>
+              <p id="kpi-total" class="text-2xl font-extrabold text-text-primary tabular-nums">1,284</p>
+              <span class="text-xs font-medium text-text-secondary">Google Play &amp; CSV</span>
+            </article>
+
+            <article class="glass-panel glass-hover rounded-2xl p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-text-secondary">Positive</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-soft text-success-text text-xs font-bold tabular-nums">63.2%</span>
+              </div>
+              <p id="kpi-pos" class="text-2xl font-extrabold text-success-text tabular-nums">812</p>
+              <span class="text-xs font-medium text-text-secondary">4 &amp; 5 star ratings</span>
+            </article>
+
+            <article class="glass-panel glass-hover rounded-2xl p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-text-secondary">Negative</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-danger-soft text-danger-text text-xs font-bold tabular-nums">24.5%</span>
+              </div>
+              <p id="kpi-neg" class="text-2xl font-extrabold text-danger-text tabular-nums">314</p>
+              <span class="text-xs font-medium text-text-secondary">1 &amp; 2 star ratings</span>
+            </article>
+
+            <article class="glass-panel glass-hover rounded-2xl p-5 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-text-secondary">Billing Issues</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-warning-soft text-warning-text text-xs font-bold tabular-nums">18.4%</span>
+              </div>
+              <p id="kpi-billing" class="text-2xl font-extrabold text-warning-text tabular-nums">236</p>
+              <span class="text-xs font-medium text-text-secondary">Fees &amp; renewals</span>
+            </article>
+          </div>
+
+          <!-- Middle 12-Col Grid: Chart (5 cols) + Themes & Billing Summary (7 cols) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <!-- Left 5 Cols: 1 Chart Only (Sentiment Breakdown) -->
+            <article class="lg:col-span-5 glass-panel glass-hover rounded-2xl p-6 flex flex-col justify-between gap-6">
+              <div>
+                <h2 class="text-lg font-bold text-text-primary">Sentiment Breakdown</h2>
+                <p class="text-xs font-medium text-text-secondary mt-0.5">Distribution across 1,284 analyzed reviews</p>
+              </div>
+
+              <div class="flex items-center justify-center py-2">
+                <div class="relative w-44 h-44 flex items-center justify-center">
+                  <svg viewBox="0 0 36 36" class="w-44 h-44 -rotate-90" role="img" aria-label="Sentiment Breakdown: 63.2% Positive, 12.3% Neutral, 24.5% Negative">
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#E2E8F0" stroke-width="4.5"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#059669" stroke-width="4.5" stroke-dasharray="55.6 88" stroke-dashoffset="0"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#E11D48" stroke-width="4.5" stroke-dasharray="21.5 88" stroke-dashoffset="-55.6"></circle>
+                    <circle cx="18" cy="18" r="14" fill="none" stroke="#7C3AED" stroke-width="4.5" stroke-dasharray="10.9 88" stroke-dashoffset="-77.1"></circle>
+                  </svg>
+                  <div class="absolute text-center">
+                    <p class="text-2xl font-extrabold text-text-primary tabular-nums">63.2%</p>
+                    <p class="text-xs font-semibold text-success-text">Positive</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-3 border-t border-white/70 text-center">
+                <div class="p-2 rounded-xl glass-subtle">
+                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+                    <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span>Positive
+                  </div>
+                  <p class="text-sm font-bold text-text-primary tabular-nums mt-0.5">63.2%</p>
+                </div>
+                <div class="p-2 rounded-xl glass-subtle">
+                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+                    <span class="w-2.5 h-2.5 rounded-full bg-accent-violet" aria-hidden="true"></span>Neutral
+                  </div>
+                  <p class="text-sm font-bold text-text-primary tabular-nums mt-0.5">12.3%</p>
+                </div>
+                <div class="p-2 rounded-xl glass-subtle">
+                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-text-secondary">
+                    <span class="w-2.5 h-2.5 rounded-full bg-danger" aria-hidden="true"></span>Negative
+                  </div>
+                  <p class="text-sm font-bold text-text-primary tabular-nums mt-0.5">24.5%</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Right 7 Cols: Top 3 Themes + Billing Issue Summary -->
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <!-- Top 3 Themes -->
+              <article class="glass-panel glass-hover rounded-2xl p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="text-lg font-bold text-text-primary">Top 3 Themes</h2>
+                  <span class="text-xs font-semibold text-text-secondary">Review count</span>
+                </div>
+
+                <ul class="flex flex-col gap-2.5">
+                  <li class="p-3.5 rounded-xl glass-subtle flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                      <span class="w-2.5 h-2.5 rounded-full bg-danger shrink-0" aria-hidden="true"></span>
+                      <div>
+                        <p class="text-sm font-bold text-text-primary">Unexpected annual renewal</p>
+                        <p class="text-xs font-medium text-text-secondary">Billing &amp; subscription</p>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-danger-soft text-danger-text text-xs font-bold tabular-nums">142</span>
+                  </li>
+                  <li class="p-3.5 rounded-xl glass-subtle flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                      <span class="w-2.5 h-2.5 rounded-full bg-accent-violet shrink-0" aria-hidden="true"></span>
+                      <div>
+                        <p class="text-sm font-bold text-text-primary">Cellular transcription lag</p>
+                        <p class="text-xs font-medium text-text-secondary">Audio sync</p>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-violet-soft text-accent-violet text-xs font-bold tabular-nums">98</span>
+                  </li>
+                  <li class="p-3.5 rounded-xl glass-subtle flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                      <span class="w-2.5 h-2.5 rounded-full bg-accent-primary shrink-0" aria-hidden="true"></span>
+                      <div>
+                        <p class="text-sm font-bold text-text-primary">Invoice PDF export missing</p>
+                        <p class="text-xs font-medium text-text-secondary">Account receipts</p>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-cobalt-soft text-accent-primary-hover text-xs font-bold tabular-nums">74</span>
+                  </li>
+                </ul>
+              </article>
+
+              <!-- Billing Issue Summary (One Card Only) -->
+              <article class="glass-panel glass-hover rounded-2xl p-6 flex flex-col gap-3 flex-1 justify-between">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 class="text-lg font-bold text-text-primary">Billing Issue Summary</h2>
+                    <p class="text-xs font-medium text-text-secondary mt-0.5">Detected only when supported by review evidence</p>
+                  </div>
+                  <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-success-soft text-success-text text-xs font-bold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    Supported
+                  </span>
+                </div>
+
+                <p class="text-sm font-medium text-text-primary">
+                  Customers report annual renewal charges posting without a 7-day advance reminder email.
+                </p>
+
+                <div class="flex items-center justify-between pt-3 border-t border-white/70">
+                  <span class="text-xs font-medium text-text-secondary">Supporting review count</span>
+                  <span class="text-sm font-bold text-danger-text tabular-nums">142 reviews</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: REVIEWS -->
+        <section role="tabpanel" id="panel-reviews" aria-labelledby="tab-reviews" tabindex="0" hidden class="flex flex-col gap-6">
+          <div>
+            <h1 class="text-3xl font-extrabold text-text-primary tracking-tight">Reviews</h1>
+            <p class="text-sm text-text-secondary mt-1">Upload CSV feedback or collect Google Play reviews, then run analysis</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <article class="lg:col-span-6 glass-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <h2 class="text-base font-bold text-text-primary">Upload CSV</h2>
+                <p class="text-xs font-medium text-text-secondary mt-0.5">Import exported support or app store reviews (.csv)</p>
+              </div>
+
+              <label class="border-2 border-dashed border-accent-primary/40 rounded-xl p-6 glass-subtle hover:border-accent-primary transition-colors flex flex-col items-center justify-center gap-2 cursor-pointer text-center">
+                <span class="material-symbols-outlined text-[28px] text-accent-primary" aria-hidden="true">cloud_upload</span>
+                <span id="csv-label" class="text-sm font-semibold text-text-primary">Drop CSV file here or click to browse</span>
+                <span class="text-xs text-text-secondary">Columns: date, rating, review</span>
+                <input id="csv-input" type="file" accept=".csv" class="sr-only">
+              </label>
+            </article>
+
+            <article class="lg:col-span-6 glass-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div>
+                <h2 class="text-base font-bold text-text-primary">Collect Google Play Reviews</h2>
+                <p class="text-xs font-medium text-text-secondary mt-0.5">Fetch recent public store reviews by package ID</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <label class="sm:col-span-6 flex flex-col gap-1">
+                  <span class="text-xs font-semibold text-text-secondary">App ID</span>
+                  <input id="gplay-app-id" type="text" value="com.voicecare.app" class="px-3 py-2 rounded-xl border border-white bg-white/80 text-sm text-text-primary focus:border-accent-primary focus:ring-1 focus:ring-accent-primary focus:outline-none">
+                </label>
+                <label class="sm:col-span-3 flex flex-col gap-1">
+                  <span class="text-xs font-semibold text-text-secondary">Country</span>
+                  <select id="gplay-country" class="px-3 py-2 rounded-xl border border-white bg-white/80 text-sm text-text-primary focus:border-accent-primary focus:ring-1 focus:ring-accent-primary focus:outline-none">
+                    <option value="US" selected>US</option>
+                    <option value="GB">GB</option>
+                    <option value="CA">CA</option>
+                    <option value="AU">AU</option>
+                  </select>
+                </label>
+                <label class="sm:col-span-3 flex flex-col gap-1">
+                  <span class="text-xs font-semibold text-text-secondary">Count</span>
+                  <input id="gplay-count" type="number" value="200" min="10" max="1000" class="px-3 py-2 rounded-xl border border-white bg-white/80 text-sm text-text-primary tabular-nums focus:border-accent-primary focus:ring-1 focus:ring-accent-primary focus:outline-none">
+                </label>
+              </div>
+
+              <div class="flex items-center justify-end">
+                <button id="btn-collect-reviews" type="button" class="px-4 py-2 rounded-xl glass-subtle hover:bg-white text-sm font-semibold text-text-primary transition-colors">
+                  Collect Reviews
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 glass-panel rounded-2xl px-6 py-4">
+            <p id="reviews-status-note" class="text-sm font-medium text-text-secondary">Dataset ready. Run analysis to update Dashboard themes and reports.</p>
+            <button id="btn-run-analysis" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-accent-primary to-accent-violet hover:opacity-95 text-white text-sm font-semibold shadow-md transition-all">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span id="run-analysis-label">Run Analysis</span>
+            </button>
+          </div>
+
+          <article class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+            <div class="p-4 border-b border-white/70 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3 flex-1">
+                <label class="relative flex items-center min-w-[240px] flex-1 max-w-sm">
+                  <span class="sr-only">Search reviews</span>
+                  <span class="material-symbols-outlined text-[18px] text-text-secondary absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="review-search" type="search" placeholder="Search reviews..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-white bg-white/80 text-sm text-text-primary placeholder:text-text-secondary focus:border-accent-primary focus:ring-1 focus:ring-accent-primary focus:outline-none">
+                </label>
+
+                <label class="flex items-center gap-2">
+                  <span class="sr-only">Filter by rating</span>
+                  <select id="rating-filter" class="px-3 py-2 rounded-xl border border-white bg-white/80 text-sm text-text-primary focus:border-accent-primary focus:ring-1 focus:ring-accent-primary focus:outline-none">
+                    <option value="all">All ratings</option>
+                    <option value="5">5 stars</option>
+                    <option value="4">4 stars</option>
+                    <option value="3">3 stars</option>
+                    <option value="2">2 stars</option>
+                    <option value="1">1 star</option>
+                  </select>
+                </label>
+              </div>
+
+              <span id="table-count-label" class="text-xs font-semibold text-text-secondary tabular-nums">Showing 5 of 8</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-white/60 border-b border-white/70 sticky top-0">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 text-xs font-bold text-text-secondary">Date</th>
+                    <th scope="col" class="px-4 py-3 text-xs font-bold text-text-secondary">Rating</th>
+                    <th scope="col" class="px-4 py-3 text-xs font-bold text-text-secondary">Sentiment</th>
+                    <th scope="col" class="px-4 py-3 text-xs font-bold text-text-secondary">Theme</th>
+                    <th scope="col" class="px-4 py-3 text-xs font-bold text-text-secondary">Review</th>
+                  </tr>
+                </thead>
+                <tbody id="reviews-tbody" class="divide-y divide-white/60 text-sm">
+                  <tr data-rating="1" class="review-row hover:bg-white/50 transition-colors">
+                    <td class="px-4 py-3 text-xs text-text-secondary whitespace-nowrap tabular-nums">2026-12-04</td>
+                    <td class="px-4 py-3 text-xs font-bold text-text-primary whitespace-nowrap tabular-nums">1 / 5</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-danger-soft text-danger-text text-xs font-bold">Negative</span></td>
+                    <td class="px-4 py-3 text-xs font-semibold text-text-primary whitespace-nowrap">Billing</td>
+                    <td class="px-4 py-3 text-sm text-text-primary">Billed $99 for annual renewal with zero advance notice email.</td>
+                  </tr>
+                  <tr data-rating="3" class="review-row hover:bg-white/50 transition-colors">
+                    <td class="px-4 py-3 text-xs text-text-secondary whitespace-nowrap tabular-nums">2026-12-03</td>
+                    <td class="px-4 py-3 text-xs font-bold text-text-primary whitespace-nowrap tabular-nums">3 / 5</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-violet-soft text-accent-violet text-xs font-bold">Neutral</span></td>
+                    <td class="px-4 py-3 text-xs font-semibold text-text-primary whitespace-nowrap">Audio sync</td>
+                    <td class="px-4 py-3 text-sm text-text-primary">Call notes are accurate on Wi-Fi, though on 4G trains the transcript lags.</td>
+                  </tr>
+                  <tr data-rating="5" class="review-row hover:bg-white/50 transition-colors">
+                    <td class="px-4 py-3 text-xs text-text-secondary whitespace-nowrap tabular-nums">2026-12-02</td>
+                    <td class="px-4 py-3 text-xs font-bold text-text-primary whitespace-nowrap tabular-nums">5 / 5</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-success-soft text-success-text text-xs font-bold">Positive</span></td>
+                    <td class="px-4 py-3 text-xs font-semibold text-text-primary whitespace-nowrap">Receipts</td>
+                    <td class="px-4 py-3 text-sm text-text-primary">Saved our clinic hours every week. Would love a monthly PDF receipt.</td>
+                  </tr>
+                  <tr data-rating="2" class="review-row hover:bg-white/50 transition-colors">
+                    <td class="px-4 py-3 text-xs text-text-secondary whitespace-nowrap tabular-nums">2026-12-01</td>
+                    <td class="px-4 py-3 text-xs font-bold text-text-primary whitespace-nowrap tabular-nums">2 / 5</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-danger-soft text-danger-text text-xs font-bold">Negative</span></td>
+                    <td class="px-4 py-3 text-xs font-semibold text-text-primary whitespace-nowrap">Billing</td>
+                    <td class="px-4 py-3 text-sm text-text-primary">Double charged after switching from monthly to annual tier.</td>
+                  </tr>
+                  <tr data-rating="4" class="review-row hover:bg-white/50 transition-colors">
+                    <td class="px-4 py-3 text-xs text-text-secondary whitespace-nowrap tabular-nums">2026-11-30</td>
+                    <td class="px-4 py-3 text-xs font-bold text-text-primary whitespace-nowrap tabular-nums">4 / 5</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-success-soft text-success-text text-xs font-bold">Positive</span></td>
+                    <td class="px-4 py-3 text-xs font-semibold text-text-primary whitespace-nowrap">Audio sync</td>
+                    <td class="px-4 py-3 text-sm text-text-primary">Speaker labels work great for two-person intake calls.</td>
+                  </tr>
+                  <tr data-rating="1" class="review-row extra-row hidden hover:bg-white/50 transition-colors">
+                    <td class="px-4 py-3 text-xs text-text-secondary whitespace-nowrap tabular-nums">2026-11-28</td>
+                    <td class="px-4 py-3 text-xs font-bold text-text-primary whitespace-nowrap tabular-nums">1 / 5</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-danger-soft text-danger-text text-xs font-bold">Negative</span></td>
+                    <td class="px-4 py-3 text-xs font-semibold text-text-primary whitespace-nowrap">Billing</td>
+                    <td class="px-4 py-3 text-sm text-text-primary">Cancel button is buried in account settings; charged another month.</td>
+                  </tr>
+                  <tr data-rating="5" class="review-row extra-row hidden hover:bg-white/50 transition-colors">
+                    <td class="px-4 py-3 text-xs text-text-secondary whitespace-nowrap tabular-nums">2026-11-27</td>
+                    <td class="px-4 py-3 text-xs font-bold text-text-primary whitespace-nowrap tabular-nums">5 / 5</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-success-soft text-success-text text-xs font-bold">Positive</span></td>
+                    <td class="px-4 py-3 text-xs font-semibold text-text-primary whitespace-nowrap">Receipts</td>
+                    <td class="px-4 py-3 text-sm text-text-primary">Cleanest summary export we have used for patient follow-ups.</td>
+                  </tr>
+                  <tr data-rating="2" class="review-row extra-row hidden hover:bg-white/50 transition-colors">
+                    <td class="px-4 py-3 text-xs text-text-secondary whitespace-nowrap tabular-nums">2026-11-25</td>
+                    <td class="px-4 py-3 text-xs font-bold text-text-primary whitespace-nowrap tabular-nums">2 / 5</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="px-2.5 py-0.5 rounded-full bg-danger-soft text-danger-text text-xs font-bold">Negative</span></td>
+                    <td class="px-4 py-3 text-xs font-semibold text-text-primary whitespace-nowrap">Receipts</td>
+                    <td class="px-4 py-3 text-sm text-text-primary">Tax ID missing from invoice email; accounting rejected my claim.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-3 border-t border-white/70 flex justify-center">
+              <button id="btn-view-all" type="button" class="px-4 py-1.5 rounded-xl glass-subtle hover:bg-white text-xs font-bold text-text-primary transition-colors">
+                View all
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION 3: REPORTS & APPROVAL -->
+        <section role="tabpanel" id="panel-reports" aria-labelledby="tab-reports" tabindex="0" hidden class="flex flex-col gap-6">
+          <div>
+            <h1 class="text-3xl font-extrabold text-text-primary tracking-tight">Reports &amp; Approval</h1>
+            <p class="text-sm text-text-secondary mt-1">Review generated summaries and approve before publishing</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <article class="lg:col-span-6 glass-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-text-primary">Weekly Product Pulse</h2>
+                <div class="flex items-center gap-2">
+                  <button id="btn-generate-pulse" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-accent-primary to-accent-violet text-white text-xs font-semibold transition-opacity hover:opacity-95">Generate Pulse</button>
+                  <button id="btn-download-pulse" type="button" class="px-3 py-1.5 rounded-xl glass-subtle hover:bg-white text-text-primary text-xs font-semibold transition-colors">Download Pulse</button>
+                </div>
+              </div>
+
+              <label class="flex-1 flex flex-col">
+                <span class="sr-only">Weekly Product Pulse editor</span>
+                <textarea id="pulse-editor" rows="9" class="w-full h-full min-h-56 p-3.5 rounded-xl border border-white bg-white/80 text-sm text-text-primary leading-relaxed focus:border-accent-primary focus:ring-1 focus:ring-accent-primary focus:outline-none resize-y">VoiceCare Weekly Pulse
+- 1,284 reviews analyzed (63.2% positive, 24.5% negative, 18.4% billing issues).
+- Supported Billing Issue (142 reviews): Annual renewal charges posted without a 7-day advance reminder email.
+- Top 3 Themes: Unexpected annual renewal (142), Cellular transcription lag (98), Invoice PDF export missing (74).</textarea>
+              </label>
+            </article>
+
+            <article class="lg:col-span-6 glass-panel rounded-2xl p-6 flex flex-col justify-between gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-text-primary">Fee Explainer</h2>
+                <div class="flex items-center gap-2">
+                  <button id="btn-generate-fee" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-accent-primary to-accent-violet text-white text-xs font-semibold transition-opacity hover:opacity-95">Generate Fee Explainer</button>
+                  <button id="btn-copy-fee" type="button" class="px-3 py-1.5 rounded-xl glass-subtle hover:bg-white text-text-primary text-xs font-semibold transition-colors">Copy Fee Explainer</button>
+                </div>
+              </div>
+
+              <label class="flex-1 flex flex-col">
+                <span class="sr-only">Fee Explainer editor</span>
+                <textarea id="fee-editor" rows="9" class="w-full h-full min-h-56 p-3.5 rounded-xl border border-white bg-white/80 text-sm text-text-primary leading-relaxed focus:border-accent-primary focus:ring-1 focus:ring-accent-primary focus:outline-none resize-y">Your VoiceCare annual plan renews automatically at $99/year on your billing date. Starting this week, we send a reminder email 7 days before renewal so you can review, switch to monthly, or cancel with one click.
+
+If you were recently charged without notice, reply with your account email for an immediate full refund.</textarea>
+              </label>
+            </article>
+          </div>
+
+          <article class="glass-panel rounded-2xl p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/70">
+              <div class="flex items-center gap-2 text-xs font-medium text-text-secondary">
+                <span class="material-symbols-outlined text-[16px] text-accent-violet" aria-hidden="true">verified_user</span>
+                <span>Human approval required before publishing · No automatic email sending</span>
+              </div>
+              <span id="publish-status-text" class="text-xs font-bold text-text-secondary">Not published</span>
+            </div>
+
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-6 flex-1">
+                <label class="flex flex-col gap-1 min-w-[220px]">
+                  <span class="text-xs font-semibold text-text-secondary">Approver name</span>
+                  <input id="approver-name" type="text" placeholder="Enter your name" class="px-3 py-2 rounded-xl border border-white bg-white/80 text-sm text-text-primary focus:border-accent-primary focus:ring-1 focus:ring-accent-primary focus:outline-none">
+                </label>
+
+                <label class="inline-flex items-center gap-2.5 cursor-pointer pt-4">
+                  <input id="approval-checkbox" type="checkbox" class="w-4 h-4 rounded border-text-secondary text-accent-primary focus:ring-accent-primary">
+                  <span class="text-sm font-medium text-text-primary">I have reviewed and approve this content</span>
+                </label>
+              </div>
+
+              <button id="btn-approve-publish" type="button" disabled class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-accent-primary to-accent-violet text-white text-sm font-semibold shadow-md transition-all disabled:from-white disabled:to-white disabled:bg-white/60 disabled:text-text-secondary disabled:border disabled:border-white disabled:shadow-none disabled:cursor-not-allowed">
+                Approve &amp; Publish
+              </button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-text-primary text-white text-xs font-semibold shadow-lg"></div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+      function activateTab(nextTab) {
+        tabs.forEach((t) => {
+          const active = t === nextTab;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.setAttribute('tabindex', active ? '0' : '-1');
+          t.classList.toggle('bg-gradient-to-r', active);
+          t.classList.toggle('from-accent-primary', active);
+          t.classList.toggle('to-accent-violet', active);
+          t.classList.toggle('text-white', active);
+          t.classList.toggle('bg-transparent', !active);
+          t.classList.toggle('text-text-secondary', !active);
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== nextTab.getAttribute('aria-controls');
+        });
+      }
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => activateTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = tabs[(i + 1) % tabs.length];
+            next.focus();
+            activateTab(next);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = tabs[(i - 1 + tabs.length) % tabs.length];
+            prev.focus();
+            activateTab(prev);
+          }
+        });
+      });
+
+      const sidebarBadge = document.getElementById('sidebar-dataset-badge');
+      const statusNote = document.getElementById('reviews-status-note');
+      const csvInput = document.getElementById('csv-input');
+      const csvLabel = document.getElementById('csv-label');
+
+      function setDatasetState(label, isAnalyzed) {
+        sidebarBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + (isAnalyzed ? 'bg-success' : 'bg-warning') + '" aria-hidden="true"></span>' + label;
+        sidebarBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ' + (isAnalyzed ? 'bg-success-soft text-success-text' : 'bg-warning-soft text-warning-text');
+      }
+
+      csvInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          csvLabel.textContent = file.name;
+          setDatasetState('Loaded', false);
+          statusNote.textContent = 'Data loaded from ' + file.name + '. Click Run Analysis to score.';
+          showToast('Data loaded: ' + file.name);
+        }
+      });
+
+      document.getElementById('btn-collect-reviews').addEventListener('click', () => {
+        const appId = document.getElementById('gplay-app-id').value.trim() || 'com.voicecare.app';
+        const country = document.getElementById('gplay-country').value;
+        const count = document.getElementById('gplay-count').value || '200';
+        setDatasetState('Loaded', false);
+        statusNote.textContent = 'Data loaded (' + count + ' reviews for ' + appId + ' · ' + country + '). Click Run Analysis.';
+        showToast('Collected ' + count + ' Google Play reviews');
+      });
+
+      const runBtn = document.getElementById('btn-run-analysis');
+      const runLabel = document.getElementById('run-analysis-label');
+      runBtn.addEventListener('click', () => {
+        runBtn.disabled = true;
+        runLabel.textContent = 'Analyzing...';
+        setTimeout(() => {
+          runBtn.disabled = false;
+          runLabel.textContent = 'Run Analysis';
+          setDatasetState('Analyzed', true);
+          statusNote.textContent = 'Analysis complete. Dashboard, Reviews, and Reports updated.';
+          showToast('Analysis complete');
+        }, 450);
+      });
+
+      const searchInput = document.getElementById('review-search');
+      const ratingFilter = document.getElementById('rating-filter');
+      const viewAllBtn = document.getElementById('btn-view-all');
+      const tableCount = document.getElementById('table-count-label');
+      const rows = Array.from(document.querySelectorAll('#reviews-tbody .review-row'));
+      let showingAll = false;
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        const r = ratingFilter.value;
+        let visible = 0;
+        let matched = 0;
+        rows.forEach((row) => {
+          const ok = (!q || row.textContent.toLowerCase().includes(q)) && (r === 'all' || row.getAttribute('data-rating') === r);
+          if (ok) {
+            matched += 1;
+            const show = showingAll || !row.classList.contains('extra-row') || q.length > 0 || r !== 'all';
+            row.classList.toggle('hidden', !show);
+            if (show) visible += 1;
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+        tableCount.textContent = 'Showing ' + visible + ' of ' + matched;
+        viewAllBtn.classList.toggle('hidden', matched <= 5 || q.length > 0 || r !== 'all');
+      }
+
+      searchInput.addEventListener('input', applyFilters);
+      ratingFilter.addEventListener('change', applyFilters);
+      viewAllBtn.addEventListener('click', () => {
+        showingAll = !showingAll;
+        viewAllBtn.textContent = showingAll ? 'Show fewer' : 'View all';
+        applyFilters();
+      });
+
+      document.getElementById('btn-generate-pulse').addEventListener('click', () => showToast('Weekly Product Pulse regenerated'));
+      document.getElementById('btn-download-pulse').addEventListener('click', () => showToast('Pulse ready for export'));
+      document.getElementById('btn-generate-fee').addEventListener('click', () => showToast('Fee Explainer regenerated'));
+      document.getElementById('btn-copy-fee').addEventListener('click', () => {
+        const text = document.getElementById('fee-editor').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        showToast('Fee Explainer copied');
+      });
+
+      const approverInput = document.getElementById('approver-name');
+      const approveCheck = document.getElementById('approval-checkbox');
+      const publishBtn = document.getElementById('btn-approve-publish');
+      const publishStatus = document.getElementById('publish-status-text');
+
+      approveCheck.addEventListener('change', () => {
+        publishBtn.disabled = !approveCheck.checked;
+      });
+
+      publishBtn.addEventListener('click', () => {
+        const who = approverInput.value.trim() || 'Reviewer';
+        publishStatus.textContent = 'Simulated (no webhook) · Approved by ' + who;
+        publishStatus.className = 'text-xs font-bold text-accent-violet';
+        showToast('Approved (simulated, no webhook configured)');
+      });
+    })();
+  </script>
+
+
+</body></html>
